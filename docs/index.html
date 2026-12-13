@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en-SG">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>RTP marketing compliance checker</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <h1>RTP marketing compliance checker</h1>
+    <p class="lede">A first-pass check of marketing copy against the marketing rules SWDA publishes for Registered Training Providers in Singapore. It highlights risky wording and missing details. A person still decides.</p>
+    <p class="privacy"><span class="dot" aria-hidden="true"></span> Runs in your browser. Your copy is never uploaded.</p>
+  </header>
+  <p class="disclaimer" id="disclaimer" role="note"></p>
+
+  <div class="layout">
+    <div class="stack">
+      <section class="card" aria-labelledby="in-h">
+        <div class="row between">
+          <h2 id="in-h">Your copy</h2>
+          <div class="row">
+            <button type="button" id="example">Load example</button>
+            <button type="button" id="clear">Clear</button>
+          </div>
+        </div>
+        <div class="field">
+          <label for="draft" class="label">Paste a draft ad, caption, email or script</label>
+          <textarea id="draft" spellcheck="false" aria-describedby="draft-hint"></textarea>
+          <p class="hint" id="draft-hint">The text above starts as a fictional example. Replace it with your own.</p>
+        </div>
+
+        <fieldset>
+          <legend>Where will it appear?</legend>
+          <label class="opt"><input type="radio" name="channel" value="short" checked> <span><strong>Short-form</strong><br><span class="hint">Social caption, ad, banner. A link to the course page can cover the required details.</span></span></label>
+          <label class="opt"><input type="radio" name="channel" value="long"> <span><strong>Long-form</strong><br><span class="hint">Landing page, brochure, email. Checks for the name, UEN, fees, duration and mode.</span></span></label>
+          <label class="opt"><input type="radio" name="channel" value="message"> <span><strong>Message or script</strong><br><span class="hint">Chat, DM, call or roadshow script. Checks that the provider is identified.</span></span></label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Verified for this exact course</legend>
+          <p class="hint">Tick a box only after checking the Course Directory or Training Partners Gateway. Unticked means related wording is flagged.</p>
+          <label class="opt"><input type="checkbox" id="c-funded"> <span>It is an SWDA-Funded Course</span></label>
+          <label class="opt"><input type="checkbox" id="c-accredited"> <span>It has Accredited Course Status</span></label>
+          <label class="opt"><input type="checkbox" id="c-listed"> <span>It is a Listed Course (on MySkillsFuture)</span></label>
+        </fieldset>
+
+        <label class="opt"><input type="checkbox" id="strict"> <span><strong>Strict mode.</strong> <span class="hint">Treat urgency and scarcity wording as blocking.</span></span></label>
+
+        <details id="settings">
+          <summary>Provider details and house rules (optional)</summary>
+          <div class="fields">
+            <div class="field"><label for="s-name" class="label">Registered name</label><input type="text" id="s-name" autocomplete="off" placeholder="As registered with ACRA"></div>
+            <div class="field"><label for="s-uen" class="label">UEN</label><input type="text" id="s-uen" autocomplete="off"></div>
+            <div class="field"><label for="s-custom" class="label">Extra phrases to flag</label><textarea id="s-custom" rows="3" spellcheck="false"></textarea><p class="hint">One per line. Matched as plain text, ignoring case.</p></div>
+            <div class="field"><label for="s-required" class="label">Text that must appear</label><textarea id="s-required" rows="3" spellcheck="false"></textarea><p class="hint">One per line, for example your standard hashtags or disclaimer.</p></div>
+            <p class="hint">These settings are saved in this browser only.</p>
+          </div>
+        </details>
+      </section>
+    </div>
+
+    <div class="stack" aria-live="polite">
+      <section class="card" aria-labelledby="res-h">
+        <h2 id="res-h">Result</h2>
+        <div class="verdict idle" id="verdict">
+          <div class="icon" id="v-icon" aria-hidden="true">?</div>
+          <div><div class="v-title" id="v-title">Waiting for copy</div><div class="v-sub" id="v-sub">Paste your draft to see what gets flagged.</div></div>
+        </div>
+        <div class="stats">
+          <div class="stat"><div class="n" id="n-block">0</div><div class="t">Blocking phrases</div></div>
+          <div class="stat"><div class="n" id="n-review">0</div><div class="t">Phrases to review</div></div>
+          <div class="stat"><div class="n" id="n-note">0</div><div class="t">Note phrases</div></div>
+          <div class="stat"><div class="n" id="n-missing">0</div><div class="t">Missing details</div></div>
+        </div>
+        <div class="row">
+          <button type="button" class="primary" id="copy">Copy report</button>
+          <span class="hint" id="copy-status" role="status"></span>
+        </div>
+        <div id="fallback">
+          <label for="fallback-text" class="label">Select all and copy</label>
+          <textarea id="fallback-text" readonly rows="8"></textarea>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="mk-h">
+        <h2 id="mk-h">Marked-up copy</h2>
+        <div class="legend" aria-label="Legend">
+          <span><mark class="sev-block">wavy</mark>blocking</span>
+          <span><mark class="sev-review">dashed</mark>review</span>
+          <span><mark class="sev-note">dotted</mark>note</span>
+        </div>
+        <div class="marked" id="marked" tabindex="0" aria-label="Your copy with flagged phrases marked"></div>
+      </section>
+
+      <section class="card" aria-labelledby="fi-h">
+        <h2 id="fi-h">What was flagged</h2>
+        <ul class="findings" id="findings"></ul>
+      </section>
+
+      <section class="card" aria-labelledby="ch-h">
+        <h2 id="ch-h">Details this format needs</h2>
+        <ul class="checks" id="checks"></ul>
+      </section>
+
+      <section class="card" aria-labelledby="mn-h">
+        <div class="row between"><h2 id="mn-h">Checks only a person can do</h2><span class="hint" id="manual-count"></span></div>
+        <ul class="manual" id="manual"></ul>
+      </section>
+    </div>
+  </div>
+
+  <footer>
+    <p id="basis"></p>
+    <p>Rule wording is paraphrased for this project and linked to the original paragraph numbers. Read the originals on the <a href="https://www.tpgateway.gov.sg" rel="noopener">Training Partners Gateway</a>.</p>
+  </footer>
+</div>
+<script src="rules.js"></script>
+<script src="checker.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

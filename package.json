@@ -1,0 +1,15 @@
+{
+  "name": "rtp-marketing-compliance-checker",
+  "version": "0.1.0",
+  "description": "Unofficial first-pass checker that flags risky wording in marketing copy for Singapore Registered Training Providers, based on public SWDA marketing rules.",
+  "license": "MIT",
+  "private": false,
+  "type": "commonjs",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "test": "node --test",
+    "docs": "node scripts/rules-doc.js --write",
+    "serve": "node scripts/serve.js"
+  },
+  "keywords": ["singapore", "wsq", "skillsfuture", "swda", "marketing", "compliance", "training-provider"]
+}
