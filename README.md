@@ -63,11 +63,9 @@ Each rule is labelled **SWDA Terms** (binding contract), **Code of Practice** (S
 
 ## Run it on your own computer
 
-Replace `<username>` and `<repository>` with the names in this repository's address.
-
 ### Option 1: use the web link (easiest)
 
-Open **https://\<username\>.github.io/\<repository\>/** in any modern browser. There is nothing to install.
+Open **https://aakashbweb.github.io/rtp-marketing-compliance-checker/** in any modern browser. There is nothing to install.
 
 ### Option 2: download and open it (works offline)
 
@@ -80,8 +78,8 @@ Open **https://\<username\>.github.io/\<repository\>/** in any modern browser. T
 Requires Git and Node.js 18 or newer.
 
 ```bash
-git clone https://github.com/<username>/<repository>.git
-cd <repository>
+git clone https://github.com/aakashbweb/rtp-marketing-compliance-checker.git
+cd rtp-marketing-compliance-checker
 npm run serve          # then open http://localhost:8080
 npm test               # run the automated tests
 ```
